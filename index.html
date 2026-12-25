@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>نَوبَة — جدول المناوبات</title>
+<meta name="description" content="ولّد جدول مناوبات عادل بين فريقك في ثانية: اختار الأفراد والورديات والأيام، واطبعه أو نزّله. يعمل بدون إنترنت وبدون حساب.">
+<meta name="theme-color" content="#12554b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css?v=bf0fe14e">
+  <link rel="canonical" href="https://nxeg.github.io/nawba/">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="38" height="38"><rect width="64" height="64" rx="15" fill="#12554b"/><rect x="13" y="16" width="38" height="34" rx="6" fill="none" stroke="#e9dcc3" stroke-width="3"/><path d="M13 26h38" stroke="#e9dcc3" stroke-width="3"/><path d="M22 12v8M42 12v8" stroke="#e9dcc3" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="35" r="3" fill="#c9a227"/><circle cx="33" cy="35" r="3" fill="#e9dcc3"/><circle cx="42" cy="35" r="3" fill="#e9dcc3"/><circle cx="24" cy="43" r="3" fill="#e9dcc3"/><circle cx="33" cy="43" r="3" fill="#c9a227"/></svg></span>
+    <span class="brandtxt"><h1>نَوبَة</h1><p>جدول مناوبات عادل، جاهز في ثانية</p></span>
+  </a>
+  <button id="theme" class="ghost" type="button" aria-label="تبديل الوضع الليلي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+</header>
+
+<main>
+  <section class="card" id="setup">
+    <h2>إعداد الجدول</h2>
+
+    <label class="field">
+      <span>أفراد الفريق <small>(اسم في كل سطر)</small></span>
+      <textarea id="people" rows="4" placeholder="محمد&#10;سارة&#10;أحمد&#10;هدى"></textarea>
+    </label>
+
+    <div class="row">
+      <label class="field">
+        <span>عدد الأيام</span>
+        <input id="days" type="text" inputmode="numeric" autocomplete="off" value="٧">
+      </label>
+      <label class="field">
+        <span>أول يوم</span>
+        <input id="startText" type="text" inputmode="text" autocomplete="off" placeholder="٢٥ ديسمبر ٢٠٢٦">
+        <input id="start" type="hidden">
+      </label>
+    </div>
+
+    <fieldset class="field">
+      <legend>الورديات</legend>
+      <div id="shifts" class="chips">
+        <label class="chip"><input type="checkbox" value="صباحي" checked><span>صباحي</span></label>
+        <label class="chip"><input type="checkbox" value="مسائي" checked><span>مسائي</span></label>
+        <label class="chip"><input type="checkbox" value="ليلي"><span>ليلي</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>قواعد التوزيع</legend>
+      <label class="chip wide"><input id="noDouble" type="checkbox" checked><span>ما حدش ياخد ورديتين في نفس اليوم</span></label>
+      <label class="chip wide"><input id="fair" type="checkbox" checked><span>وزّع بالتساوي قدر الإمكان</span></label>
+    </fieldset>
+
+    <div class="actions">
+      <button id="gen" class="primary" type="button">ولّد الجدول</button>
+      <button id="print" class="ghost" type="button" disabled>اطبع</button>
+      <button id="csv" class="ghost" type="button" disabled>نزّل CSV</button>
+    </div>
+    <p id="err" class="err" role="alert" hidden></p>
+    <p id="hint" class="hint">البيانات بتتحفظ على جهازك بس. مفيش حساب، ومفيش رفع لأي سيرفر.</p>
+  </section>
+
+  <section class="card" id="out" hidden>
+    <div class="outhead">
+      <h2>الجدول</h2>
+      <p id="summary" class="summary"></p>
+    </div>
+    <div class="tablewrap">
+      <table id="table">
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+    <div id="counts" class="counts"></div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="privacy.html">الخصوصية</a> · يعمل بدون إنترنت · بلا حسابات ولا تتبّع</p>
+</footer>
+
+<script src="app.js?v=b2c6c2b9"></script>
+</body>
+</html>

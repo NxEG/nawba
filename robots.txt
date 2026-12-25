@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nxeg.github.io/nawba/sitemap.xml

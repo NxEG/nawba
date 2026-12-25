@@ -1,0 +1,14 @@
+{
+  "name": "نَوبَة — جدول المناوبات",
+  "short_name": "نَوبَة",
+  "description": "ولّد جدول مناوبات عادل واطبعه، بدون إنترنت وبدون حساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#12554b",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
